@@ -1,0 +1,101 @@
+# Reproducible Benchmark Suite Configuration for RL-Arena
+# Profiles:
+#   - fast: ~60-90s full pipeline verification across all 5 envs & 16 algorithms
+#   - full: ~8-15 min multi-seed empirical study across 16 CPU cores (parallel workers)
+
+profiles:
+  fast:
+    seeds: [0]
+    envs:
+      super_rl_bros_1_1:
+        total_steps: 35000
+        algos: [q_learning, sarsa, dyna_q, dqn, rainbow_lite, reinforce, a2c, ppo, sac, dreamer_lite, es, dreamcurio_ppo]
+      super_rl_bros_1_3:
+        total_steps: 35000
+        algos: [dqn, ppo, sac, dreamcurio_ppo]
+      cliff_dungeon:
+        total_steps: 15000
+        algos: [q_learning, sarsa, expected_sarsa, dyna_q, dyna_q_plus, dqn, reinforce, ppo]
+      rocket_lander:
+        total_steps: 25000
+        algos: [tile_q, dqn, rainbow_lite, reinforce, a2c, ppo, sac, pets_mpc, es, dreamcurio_ppo]
+      swingup:
+        total_steps: 6000
+        algos: [reinforce, a2c, ppo, sac, pets_mpc, dreamer_lite, es, dreamcurio_ppo]
+      marl_arena:
+        total_steps: 25000
+        algos: [iql, ippo, mappo, qmix]
+    ablation:
+      seeds: [0]
+      total_steps: 30000
+      envs: [super_rl_bros_1_1, super_rl_bros_1_3]
+      variants: [ppo, ppo_rnd, ppo_imagination, dreamcurio_ppo]
+
+  full:
+    seeds: [0, 1, 2]
+    envs:
+      super_rl_bros_1_1:
+        total_steps: 280000
+        algos: [q_learning, sarsa, dyna_q, dqn, rainbow_lite, reinforce, a2c, ppo, sac, dreamer_lite, es, dreamcurio_ppo]
+      super_rl_bros_1_3:
+        total_steps: 280000
+        algos: [dqn, rainbow_lite, ppo, sac, dreamer_lite, dreamcurio_ppo]
+      cliff_dungeon:
+        total_steps: 50000
+        algos: [q_learning, sarsa, expected_sarsa, dyna_q, dyna_q_plus, dqn, reinforce, ppo]
+      rocket_lander:
+        total_steps: 180000
+        algos: [tile_q, dqn, rainbow_lite, reinforce, a2c, ppo, sac, pets_mpc, es, dreamcurio_ppo]
+      swingup:
+        total_steps: 15000
+        algos: [reinforce, a2c, ppo, sac, pets_mpc, dreamer_lite, es, dreamcurio_ppo]
+      marl_arena:
+        total_steps: 160000
+        algos: [iql, ippo, mappo, qmix]
+    ablation:
+      seeds: [0, 1, 2]
+      total_steps: 260000
+      envs: [super_rl_bros_1_1, super_rl_bros_1_3]
+      variants: [ppo, ppo_rnd, ppo_imagination, dreamcurio_ppo]
+
+# Algorithm-specific overrides tuned per environment
+overrides:
+  super_rl_bros_1_1:
+    es: {pop_size: 20, sigma: 0.10, lr: 0.04}
+    dqn: {learning_starts: 2000, buffer_size: 100000, train_freq: 8}
+    rainbow_lite: {learning_starts: 2000, buffer_size: 100000, train_freq: 8}
+    sac: {learning_starts: 2000, buffer_size: 100000, train_freq: 8}
+    dreamer_lite: {learning_starts: 2000, train_every: 64}
+    ppo: {ent_coef: 0.015}
+    dreamcurio_ppo: {int_coef_init: 0.35, ent_coef: 0.015, imagination_coef: 0.20}
+  super_rl_bros_1_3:
+    dqn: {learning_starts: 2000, train_freq: 8}
+    rainbow_lite: {learning_starts: 2000, train_freq: 8}
+    sac: {learning_starts: 2000, train_freq: 8}
+    ppo: {ent_coef: 0.015}
+    dreamcurio_ppo: {int_coef_init: 0.40, ent_coef: 0.022, imagination_coef: 0.25}
+    ppo_rnd: {int_coef_init: 0.40, ent_coef: 0.022}
+  cliff_dungeon:
+    q_learning: {lr: 0.20, eps_start: 0.6, eps_end: 0.10}
+    sarsa: {lr: 0.20, eps_start: 0.6, eps_end: 0.12}
+    expected_sarsa: {lr: 0.20, eps_start: 0.6, eps_end: 0.10}
+    dyna_q: {lr: 0.20, planning_steps: 15, eps_start: 0.6, eps_end: 0.10}
+    dyna_q_plus: {lr: 0.20, planning_steps: 15, kappa: 0.003, eps_start: 0.6, eps_end: 0.10}
+    dqn: {learning_starts: 600, buffer_size: 25000, hidden_dims: [64, 64], train_freq: 8}
+    ppo: {n_steps: 64, minibatch_size: 128, ent_coef: 0.02}
+  rocket_lander:
+    pets_mpc: {warmup_steps: 1000, train_every: 300, horizon: 16, pop_size: 150, cem_iters: 2, replan_every: 2, model_epochs: 10}
+    sac: {learning_starts: 1500, train_freq: 6}
+    dqn: {learning_starts: 1500, train_freq: 8}
+    rainbow_lite: {learning_starts: 1500, train_freq: 8}
+    es: {pop_size: 20, sigma: 0.08, lr: 0.03}
+    dreamcurio_ppo: {int_coef_init: 0.20, imagination_coef: 0.25}
+  swingup:
+    pets_mpc: {warmup_steps: 500, train_every: 200, horizon: 16, pop_size: 150, cem_iters: 3, replan_every: 2, model_epochs: 12}
+    sac: {learning_starts: 500, train_freq: 2, batch_size: 128}
+    dreamer_lite: {learning_starts: 500, train_every: 24, imagination_horizon: 8}
+    ppo: {n_steps: 64, minibatch_size: 128, update_epochs: 8}
+    a2c: {n_steps: 16}
+    reinforce: {episodes_per_update: 4}
+    es: {pop_size: 14, sigma: 0.10, lr: 0.04}
+    dreamcurio_ppo: {n_steps: 64, minibatch_size: 128, int_coef_init: 0.25, imagination_coef: 0.30}

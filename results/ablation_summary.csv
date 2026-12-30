@@ -1,0 +1,9 @@
+env_id,algo_id,n_seeds,total_steps,eval_return_mean,eval_return_std,eval_win_rate_mean,wall_time_mean_sec,eval_progress_mean
+super_rl_bros_1_1,ppo,3,260000,91.5,28.52,0.0,77.71,0.568
+super_rl_bros_1_1,ppo_rnd,3,260000,65.22,34.83,0.0,86.69,0.457
+super_rl_bros_1_1,ppo_imagination,3,260000,155.2,64.04,0.333,83.67,0.787
+super_rl_bros_1_1,dreamcurio_ppo,3,260000,152.75,68.64,0.333,97.15,0.788
+super_rl_bros_1_3,ppo,3,260000,45.08,59.12,0.333,77.56,0.632
+super_rl_bros_1_3,ppo_rnd,3,260000,11.73,1.88,0.0,87.05,0.389
+super_rl_bros_1_3,ppo_imagination,3,260000,52.35,52.83,0.333,88.09,0.665
+super_rl_bros_1_3,dreamcurio_ppo,3,260000,50.89,54.21,0.333,88.43,0.725
